@@ -1,0 +1,150 @@
+# craft AI video — Product Status
+
+**Current stage:** Local video prototypes demonstrated; application implementation has not started.
+**Next milestone:** Application scaffold and local development setup.
+**Open dependencies:** Live Gemini/R2 checks and application integrations. MongoDB connection/read access is verified; screens are approved and George/Alice narration fallbacks are configured.
+
+## Product updates
+
+### 2026-12-08 — Existing prototype progress recorded
+
+- Built a local explainer-video prototype with animated visuals, ElevenLabs narration, synchronized captions, and male and female sample exports.
+- Refined the male sample with a smaller caption background, removed the “WATER / 01” label, and removed duplicate instructional text. The user approved the revised motion, voice synchronization, typography, and colours. [Approved sample](prototype/output/puddle-male-v2.mp4).
+- Recreated the male sample using React and Remotion, reusing the existing narration and alignment. The sample exports at 1080 × 1920 and 30 fps; prior TypeScript and full-video decode checks passed. [Remotion source](remotion-sample/src/Video.tsx) · [Video](remotion-sample/output/puddle-male-remotion.mp4).
+- These are short local prototypes of about 19 seconds. Content remains hard-coded; Gemini planning and the full-length application generation flow are not implemented.
+
+### 2026-12-08 — Product specifications and supporting screen designs
+
+- Drafted the [product requirements](PRD.md), [system architecture](SYSTEM_DESIGN_ARCHITECTURE.md), [pipeline design](PIPELINE_TECHNICAL_DESIGN.md), [API design](API_DESIGN.md), and [database design](DATABASE_DESIGN.md).
+- Adopted the user-selected Glacier dashboard direction and generated twelve supporting Stitch screens covering sign-in, projects, ideas, storyboard editing, generation, video review, publishing, scheduling, settings, and recovery states. Supporting screens await individual review. [Stitch project](https://stitch.withgoogle.com/projects/15661511104395924100).
+- Screen designs and specifications are preparation work; the application scaffold and connected backend have not been implemented.
+
+### 2026-12-08 — Updated voice availability checked
+
+- Checked the configured Viraj male and Falguni female voices through short ElevenLabs API requests. Both returned `paid_plan_required`; neither request produced audio.
+- Deferred voice replacement at the user’s request and left the configured voice IDs unchanged. George and Alice remain previously working prototype options.
+
+### 2026-12-09 — Product completion tracking added
+
+- Added a completion overview for existing deliverables and status tables for the 20 backlog tasks.
+- Kept prototype completion separate from application implementation; screen review is In review and voice selection is Deferred.
+- Checked that all existing backlog tasks and prior dated updates were preserved.
+
+### 2026-12-09 — Pre-coding requirements clarified
+
+- Aligned the architecture with the PRD/API: each approved revision produces one video with one selected voice; male and female are selectable presets.
+- Expanded `.gitignore` to exclude local environment files, dependencies and generated build files while allowing safe environment examples.
+- Recorded the readiness gates below and repaired backlog table formatting. Application implementation has not started.
+- Verified Git ignore behavior for local environment files and example files; checked documentation links and table structure. Live provider access and deployment remain unverified.
+
+### 2026-12-09 — Screens approved and narration fallbacks configured
+
+- Recorded the user’s approval of the supporting screens; UI implementation remains pending.
+- Generated short George (male) and Alice (female) samples successfully with the configured ElevenLabs key/model and selected these authorized British English fallbacks in `.env.local`. Samples are in `prototype/output/voice-access-check/`.
+- Could not enumerate Indian English voices because the key lacks `voices_read`. ElevenLabs documents that Voice Library voices are unavailable through the free-tier API; no claim is made that every Indian English option was tested.
+- Added blank server-only `MONGODB_URI` and `MONGODB_DATABASE` settings for local configuration. Gemini key/model settings already exist; Gemini access and MongoDB connectivity have not been tested.
+- The scaffold must load root local environment settings explicitly for workers and select the database using `MONGODB_DATABASE`. No database or collection was created or modified.
+
+### 2026-12-09 — MongoDB connection checked; database permissions blocked
+
+- Found the user-provided URI and database name in local environment settings and reached the Atlas cluster with authenticated credentials.
+- Read-only verification reached the collection metadata check, which Atlas rejected: the configured database user cannot perform `listCollections` on `craft_ai_video`. Database integration is not ready until its permissions are updated.
+- No application data, collections or existing project configuration were changed. Grant the database user `readWrite` on `craft_ai_video`, then repeat verification; do not remove existing Make My Marriage permissions.
+
+### 2026-12-09 — MongoDB permission recheck
+
+- Retested the configured connection after the requested permission update. Atlas still rejects `listCollections` on `craft_ai_video`; database access remains blocked for the configured user.
+- No data was changed. Verify the edited Atlas database user matches the URI and the database privilege is saved for the exact name `craft_ai_video`.
+
+### 2026-12-09 — MongoDB connection and read access verified
+
+- Successfully pinged the configured Atlas cluster and listed collections in the selected database after the permission update. The database currently has zero collections.
+- Confirmed a transaction-capable topology. This was a read-only check; writes and transactions have not been exercised, and no collections or data were created.
+- Cleared the database access blocker. Application database integration and migrations remain unimplemented.
+
+### 2026-12-09 — Prototype audio generation review fixes
+
+- Fixed `prototype/generate_audio.py` to reuse only nonempty audio with structurally usable alignment; missing, malformed or invalid alignment now triggers regeneration.
+- Validated synthesis audio/base64 and alignment before saving; removed old alignment before replacing audio so interrupted writes do not leave a reusable mismatched pair. Failures now produce exit status 1, including when another voice succeeds.
+- Added offline regression coverage in `prototype/test_generate_audio.py`: valid cache reuse, incomplete/empty/malformed cache regeneration, provider errors, invalid responses and network exceptions. All three test methods passed with `python3 -m unittest discover -s prototype -p 'test_generate_audio.py'`; no provider requests or credits used.
+- Updated prototype instructions. Cache validation remains lightweight: audio decode and input fingerprints are not implemented in this prototype.
+
+### 2026-12-09 — Narration selection returned to listening review
+
+- User requested male/female listening samples before final selection. Offered the existing George and Alice narration samples; both previously generated successfully with the configured API key.
+- Marked voice selection In review. Existing local fallback IDs remain unchanged; final product voice approval is pending. Reused audio without consuming additional credits.
+
+### 2026-12-09 — Repository baseline and milestone publishing workflow
+
+- Prepared the current specifications, product records, Python prototype, React/Remotion sample and small reference media for the initial `dev` branch commit in `shagunn12/craft-ai-video`.
+- Added the standing milestone workflow to `AGENTS.md`: update product status, verify changes, commit and push to `dev`; never push directly to `main`. Report and remind the user if a push remains outstanding.
+- Local environment secrets, dependencies and generated build directories remain excluded. Reference media is retained so existing sample links and reproduction inputs remain available.
+- Publication is verified through the remote branch after pushing; this entry records the baseline preparation, not an advance claim of remote success.
+
+<!-- Existing progress above was recorded on 2026-12-08 from the conversation and available artifacts; this date does not assert that every implementation occurred that day. For future work, append a dated heading and concise bullets describing actual additions, improvements or fixes. Include relevant files and verification when useful. Keep planned work in the Backlog section below. Record completed work as dated updates above it; do not create a separate change log. -->
+
+## Completion overview
+
+| Deliverable | Status | Scope / remaining work |
+| --- | --- | --- |
+| Revised male video prototype | Completed | Local sample approved; about 19 seconds. |
+| Prototype audio cache and failure handling | Completed | Offline regression checks passed; lightweight cache validation. |
+| React/Remotion sample | Completed | Local fixture using existing narration; not the production pipeline. |
+| Product and technical specifications | Drafted | PRD, architecture, pipeline, API and database documents available. |
+| Supporting Stitch screens | Approved | User approved the screens on 2026-12-09; implementation remains pending. |
+
+## Readiness before implementation
+
+| Requirement | Status | Completion / next action |
+| --- | --- | --- |
+| V1 scope and output contract | Documented | Private workspace; explicit storyboard approval; one selected voice; English 60–90-second 1080 × 1920 video at 30 fps with captions. |
+| Architecture, API and data contracts | Documented | Shared TypeScript application with separate workers; MongoDB state and private R2 media. Validate contracts during implementation. |
+| First coding milestone | Defined | Scaffold web app, workers and shared packages; pin runtime/dependencies; add environment validation and documented install/start/typecheck/lint commands. Preserve prototypes. |
+| Secret exclusion | Verified locally | Environment secrets ignored; safe example files may be tracked. Review staged content before the first commit. |
+| Git baseline | In progress | Initial dev branch baseline prepared for https://github.com/shagunn12/craft-ai-video; remote verification follows push. |
+| Supporting screen approval | Approved | User approved the generated screens on 2026-12-09. |
+| Narration voice eligibility | Verified for fallbacks | George and Alice produced short API samples; configured locally. Indian English pair remains unverified. |
+| Service access | Partially verified | MongoDB connection/read access and transaction-capable topology verified; writes, Gemini and R2 remain unverified. |
+| Release validation | Pending | Full-length new-topic export, owner isolation and recovery checks are required before release. Verify Meta access and delivery separately before enabling publishing. |
+
+Scaffold exit criteria: clean install, workspace imports, typecheck/lint and documented web/worker startup succeed. Fixture behavior must be labeled; no live integration is counted complete from a mock. Branding polish, hosting selection and Instagram setup can follow the initial scaffold.
+
+## Backlog
+
+Statuses: **Not started**, **In progress**, **In review**, **Blocked**, **Deferred**, **Completed**. Mark Completed only after implementation and verification; retain completed rows and record the outcome in Product updates.
+
+
+### Next
+
+| Feature / task | Status | Notes |
+| --- | --- | --- |
+| Create the application scaffold: web app, generation worker, delivery worker and shared packages. | Not started | — |
+| Set up TypeScript, quality checks, environment validation and local development instructions. | Not started | — |
+| Review the supporting Stitch screens individually. | Completed | User approved the screens on 2026-12-09. |
+| Implement the approved dashboard layout, navigation and shared UI components. | Not started | — |
+
+### Core video workflow
+
+| Feature / task | Status | Notes |
+| --- | --- | --- |
+| Add private sign-in, owner-scoped access and workspace preferences. | Not started | — |
+| Connect MongoDB and add database migrations. | In progress | Connection and collection listing verified; transaction-capable topology confirmed. Application integration, write checks and migrations pending. |
+| Add project creation, project listing, saved ideas and topic suggestions. | Not started | — |
+| Integrate Gemini for validated script and storyboard generation. | Not started | — |
+| Add storyboard editing, scene previews and explicit approval before generation. | Not started | — |
+| Select and verify eligible male and female narration voices. | In review | George/Alice API access verified; listening approval pending. Existing local fallback settings unchanged. |
+| Generalize the Remotion prototype to render validated scene data and reusable animation components. | Not started | Existing local fixture is available as a starting point. |
+| Generate narration, compile measured scene timing and synchronize compact captions. | Not started | — |
+| Add durable generation jobs, progress reporting, retries and reusable audio artifacts. | Not started | — |
+| Store exports privately in R2 and add authorized playback and downloads. | Not started | — |
+| Verify a full 60–90-second video on a new topic without handwritten per-video code. | Not started | — |
+
+### Publishing and release
+
+| Feature / task | Status | Notes |
+| --- | --- | --- |
+| Connect Instagram accounts and support reconnection and disconnection. | Not started | — |
+| Add explicit publishing confirmation, scheduling and timezone handling. | Not started | — |
+| Add delivery status, cancellation, rescheduling and safe failure recovery. | Not started | — |
+| Deploy the application and workers with a reproducible rendering environment. | Not started | — |
+| Verify access isolation, generation recovery and immediate/scheduled publishing before release. | Not started | — |

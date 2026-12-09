@@ -1,0 +1,13 @@
+{
+  "male": {
+    "name": "George",
+    "accent": "British",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb"
+  },
+  "female": {
+    "name": "Alice",
+    "accent": "British",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2"
+  },
+  "reason": "Configured library voices require a paid API plan. Defaults used for this prototype only."
+}

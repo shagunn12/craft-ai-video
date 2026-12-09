@@ -1,0 +1,14 @@
+{
+  "decoded_successfully": true,
+  "file_bytes": 2196431,
+  "media": [
+    "Duration: 00:00:19.01, start: 0.000000, bitrate: 924 kb/s",
+    "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuvj420p(pc, bt470bg/unknown/unknown, progressive), 1080x1920 [SAR 1:1 DAR 9:16], 725 kb/s, 30 fps, 30 tbr, 90k tbn (default)",
+    "Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 189 kb/s (default)",
+    "Stream #0:0(und): Video: wrapped_avframe, yuvj420p(pc, bt470bg/unknown/unknown, progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 200 kb/s, 30 fps, 30 tbn (default)",
+    "Stream #0:1(und): Audio: pcm_s16le, 48000 Hz, stereo, s16, 1536 kb/s (default)",
+    "[Parsed_volumedetect_0 @ 0x136e0aea0] mean_volume: -23.4 dB",
+    "[Parsed_volumedetect_0 @ 0x136e0aea0] max_volume: -3.4 dB"
+  ],
+  "source_audio_identical": true
+}

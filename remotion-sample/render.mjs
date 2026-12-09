@@ -1,0 +1,16 @@
+import {bundle} from '@remotion/bundler';
+import {selectComposition,renderMedia,renderStill} from '@remotion/renderer';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {existsSync} from 'node:fs';
+const root=path.dirname(fileURLToPath(import.meta.url));
+const localChrome='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const browserExecutable=process.env.REMOTION_BROWSER_EXECUTABLE || (existsSync(localChrome)?localChrome:undefined);
+console.log('Bundling React composition...');
+const serveUrl=await bundle({entryPoint:path.join(root,'src/index.tsx'),publicDir:path.join(root,'public'),outDir:path.join(root,'build')});
+const composition=await selectComposition({serveUrl,browserExecutable,id:'PuddleMale'});
+console.log(`Rendering ${composition.durationInFrames} frames at ${composition.fps} fps`);
+let last=-1;
+await renderMedia({composition,serveUrl,browserExecutable,codec:'h264',crf:20,pixelFormat:'yuv420p',audioCodec:'aac',audioBitrate:'192k',outputLocation:path.join(root,'output/puddle-male-remotion.mp4'),concurrency:2,onProgress:({progress})=>{const bucket=Math.floor(progress*10);if(bucket!==last){console.log(`${bucket*10}%`);last=bucket;}}});
+for(const frame of [30,240,420,510])await renderStill({composition,serveUrl,browserExecutable,frame,output:path.join(root,`output/frame-${frame}.png`)});
+console.log('Done: output/puddle-male-remotion.mp4');

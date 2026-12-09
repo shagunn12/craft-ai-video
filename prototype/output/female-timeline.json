@@ -1,0 +1,272 @@
+{
+  "duration": 20.166666666666668,
+  "scene_starts": [
+    0,
+    4.54,
+    12.829,
+    15.975
+  ],
+  "captions": [
+    [
+      {
+        "text": "Where",
+        "start": 0.058,
+        "end": 0.302
+      },
+      {
+        "text": "does",
+        "start": 0.337,
+        "end": 0.488
+      },
+      {
+        "text": "a",
+        "start": 0.522,
+        "end": 0.557
+      },
+      {
+        "text": "puddle",
+        "start": 0.627,
+        "end": 0.964
+      },
+      {
+        "text": "go",
+        "start": 0.998,
+        "end": 1.161
+      },
+      {
+        "text": "after",
+        "start": 1.277,
+        "end": 1.591
+      }
+    ],
+    [
+      {
+        "text": "the",
+        "start": 1.637,
+        "end": 1.707
+      },
+      {
+        "text": "rain?",
+        "start": 1.776,
+        "end": 2.357
+      }
+    ],
+    [
+      {
+        "text": "The",
+        "start": 2.682,
+        "end": 2.798
+      },
+      {
+        "text": "water",
+        "start": 2.856,
+        "end": 3.146
+      },
+      {
+        "text": "doesn't",
+        "start": 3.204,
+        "end": 3.518
+      },
+      {
+        "text": "disappear.",
+        "start": 3.564,
+        "end": 4.365
+      }
+    ],
+    [
+      {
+        "text": "Its",
+        "start": 4.54,
+        "end": 4.76
+      },
+      {
+        "text": "molecules",
+        "start": 4.841,
+        "end": 5.387
+      },
+      {
+        "text": "are",
+        "start": 5.433,
+        "end": 5.55
+      },
+      {
+        "text": "always",
+        "start": 5.596,
+        "end": 5.991
+      }
+    ],
+    [
+      {
+        "text": "moving.",
+        "start": 6.084,
+        "end": 6.757
+      }
+    ],
+    [
+      {
+        "text": "Some",
+        "start": 6.966,
+        "end": 7.198
+      },
+      {
+        "text": "escape",
+        "start": 7.233,
+        "end": 7.616
+      },
+      {
+        "text": "from",
+        "start": 7.651,
+        "end": 7.79
+      },
+      {
+        "text": "the",
+        "start": 7.825,
+        "end": 7.895
+      },
+      {
+        "text": "surface",
+        "start": 7.953,
+        "end": 8.429
+      }
+    ],
+    [
+      {
+        "text": "and",
+        "start": 8.464,
+        "end": 8.557
+      },
+      {
+        "text": "become",
+        "start": 8.603,
+        "end": 8.94
+      },
+      {
+        "text": "water",
+        "start": 8.998,
+        "end": 9.323
+      },
+      {
+        "text": "vapour",
+        "start": 9.369,
+        "end": 9.694
+      },
+      {
+        "text": "in",
+        "start": 9.787,
+        "end": 9.903
+      },
+      {
+        "text": "the",
+        "start": 9.973,
+        "end": 10.054
+      }
+    ],
+    [
+      {
+        "text": "air.",
+        "start": 10.136,
+        "end": 10.704
+      }
+    ],
+    [
+      {
+        "text": "That's",
+        "start": 10.879,
+        "end": 11.227
+      },
+      {
+        "text": "evaporation.",
+        "start": 11.32,
+        "end": 12.504
+      }
+    ],
+    [
+      {
+        "text": "As",
+        "start": 12.829,
+        "end": 13.026
+      },
+      {
+        "text": "more",
+        "start": 13.119,
+        "end": 13.305
+      },
+      {
+        "text": "molecules",
+        "start": 13.34,
+        "end": 13.874
+      },
+      {
+        "text": "leave,",
+        "start": 13.99,
+        "end": 14.512
+      },
+      {
+        "text": "the",
+        "start": 14.582,
+        "end": 14.698
+      }
+    ],
+    [
+      {
+        "text": "puddle",
+        "start": 14.768,
+        "end": 15.128
+      },
+      {
+        "text": "shrinks.",
+        "start": 15.186,
+        "end": 15.894
+      }
+    ],
+    [
+      {
+        "text": "The",
+        "start": 15.975,
+        "end": 16.103
+      },
+      {
+        "text": "water",
+        "start": 16.161,
+        "end": 16.509
+      },
+      {
+        "text": "is",
+        "start": 16.579,
+        "end": 16.672
+      },
+      {
+        "text": "still",
+        "start": 16.718,
+        "end": 16.962
+      },
+      {
+        "text": "here.",
+        "start": 17.043,
+        "end": 17.519
+      }
+    ],
+    [
+      {
+        "text": "It's",
+        "start": 17.694,
+        "end": 17.926
+      },
+      {
+        "text": "just",
+        "start": 17.984,
+        "end": 18.204
+      },
+      {
+        "text": "changed",
+        "start": 18.262,
+        "end": 18.692
+      },
+      {
+        "text": "form.",
+        "start": 18.773,
+        "end": 19.377
+      }
+    ]
+  ]
+}

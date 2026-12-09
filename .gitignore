@@ -1,0 +1,17 @@
+.env.local
+
+# Local credentials; keep safe configuration examples trackable.
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Dependencies and generated application files.
+node_modules/
+.next/
+dist/
+coverage/
+*.tsbuildinfo
+__pycache__/
+*.py[cod]
+.DS_Store
