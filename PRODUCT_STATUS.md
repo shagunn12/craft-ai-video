@@ -87,6 +87,13 @@
 - Python audio regression tests and Remotion TypeScript checking passed. Candidate files were checked for configured secret values and oversized files; Markdown’s intentional trailing-space line breaks were preserved.
 - Initial HTTPS upload timed out without creating the remote branch. Retrying with buffered HTTP/1.1 succeeded; no force push was used.
 
+### 2026-12-09 — Conversational narration auditions generated
+
+- User rejected George/Alice as too synthetic. Generated Roger (male) and Sarah (female) auditions using a conversational script and stability 0.35; both synthesis requests succeeded with the current API key/model.
+- Saved audio, script, voice IDs, generation settings and alignment in `prototype/output/voice-auditions/`. Checked nonempty audio files and returned alignment; naturalness remains subject to user listening review.
+- Left configured voice IDs unchanged; no final voice choice approved. These samples consume generation credits.
+- ElevenLabs now documents that default voices expire on 2026-12-31. These auditions are temporary candidates; verify an eligible replacement before production use. Source: https://elevenlabs.io/docs/help-center/product/voices/my-voices/what-are-default-voices
+
 <!-- Existing progress above was recorded on 2026-12-08 from the conversation and available artifacts; this date does not assert that every implementation occurred that day. For future work, append a dated heading and concise bullets describing actual additions, improvements or fixes. Include relevant files and verification when useful. Keep planned work in the Backlog section below. Record completed work as dated updates above it; do not create a separate change log. -->
 
 ## Completion overview
@@ -138,7 +145,7 @@ Statuses: **Not started**, **In progress**, **In review**, **Blocked**, **Deferr
 | Add project creation, project listing, saved ideas and topic suggestions. | Not started | — |
 | Integrate Gemini for validated script and storyboard generation. | Not started | — |
 | Add storyboard editing, scene previews and explicit approval before generation. | Not started | — |
-| Select and verify eligible male and female narration voices. | In review | George/Alice API access verified; listening approval pending. Existing local fallback settings unchanged. |
+| Select and verify eligible male and female narration voices. | In review | George/Alice rejected for naturalness; Roger/Sarah auditions awaiting review. Default voices expire 2026-12-31; production replacement required. |
 | Generalize the Remotion prototype to render validated scene data and reusable animation components. | Not started | Existing local fixture is available as a starting point. |
 | Generate narration, compile measured scene timing and synchronize compact captions. | Not started | — |
 | Add durable generation jobs, progress reporting, retries and reusable audio artifacts. | Not started | — |
