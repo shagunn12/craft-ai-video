@@ -2,7 +2,7 @@
 
 **Current stage:** Local video prototypes demonstrated; application implementation has not started.
 **Next milestone:** Application scaffold and local development setup.
-**Open dependencies:** Live Gemini/R2 checks and application integrations. MongoDB connection/read access is verified; screens are approved and George/Alice narration fallbacks are configured.
+**Open dependencies:** Live Gemini/R2 checks and application integrations. MongoDB connection/read access is verified; screens are approved and George/Alice are approved and configured for current development.
 
 ## Product updates
 
@@ -94,6 +94,12 @@
 - Left configured voice IDs unchanged; no final voice choice approved. These samples consume generation credits.
 - ElevenLabs now documents that default voices expire on 2026-12-31. These auditions are temporary candidates; verify an eligible replacement before production use. Source: https://elevenlabs.io/docs/help-center/product/voices/my-voices/what-are-default-voices
 
+### 2026-12-09 — George and Alice approved for current development
+
+- User chose to proceed with George (male) and Alice (female) for now. Roger/Sarah auditions remain reference samples, not selected voices.
+- Verified that local voice IDs already match George and Alice; no credential or configuration changes were needed and no synthesis credits were consumed.
+- Completed the current voice-selection task and retained a separate backlog item for replacing retiring default voices before 2026-12-31. Full-length output quality remains unverified.
+
 <!-- Existing progress above was recorded on 2026-12-08 from the conversation and available artifacts; this date does not assert that every implementation occurred that day. For future work, append a dated heading and concise bullets describing actual additions, improvements or fixes. Include relevant files and verification when useful. Keep planned work in the Backlog section below. Record completed work as dated updates above it; do not create a separate change log. -->
 
 ## Completion overview
@@ -116,7 +122,7 @@
 | Secret exclusion | Verified locally | Environment secrets ignored; safe example files may be tracked. Review staged content before the first commit. |
 | Git baseline | Completed | Baseline commit ecbda7b published to origin/dev; main was not pushed. Milestone commits/pushes required. |
 | Supporting screen approval | Approved | User approved the generated screens on 2026-12-09. |
-| Narration voice eligibility | Verified for fallbacks | George and Alice produced short API samples; configured locally. Indian English pair remains unverified. |
+| Narration voice eligibility | Approved for now | George (male) and Alice (female) selected by the user; prior API samples succeeded. Replacement required before default-voice retirement. |
 | Service access | Partially verified | MongoDB connection/read access and transaction-capable topology verified; writes, Gemini and R2 remain unverified. |
 | Release validation | Pending | Full-length new-topic export, owner isolation and recovery checks are required before release. Verify Meta access and delivery separately before enabling publishing. |
 
@@ -145,7 +151,8 @@ Statuses: **Not started**, **In progress**, **In review**, **Blocked**, **Deferr
 | Add project creation, project listing, saved ideas and topic suggestions. | Not started | — |
 | Integrate Gemini for validated script and storyboard generation. | Not started | — |
 | Add storyboard editing, scene previews and explicit approval before generation. | Not started | — |
-| Select and verify eligible male and female narration voices. | In review | George/Alice rejected for naturalness; Roger/Sarah auditions awaiting review. Default voices expire 2026-12-31; production replacement required. |
+| Select and verify eligible male and female narration voices. | Completed | User approved George/Alice for now; local IDs verified. Full-length quality checks remain part of release validation. |
+| Replace retiring default voices. | Not started | Recheck access and approve replacements before 2026-12-31; preserve current development selection until then. |
 | Generalize the Remotion prototype to render validated scene data and reusable animation components. | Not started | Existing local fixture is available as a starting point. |
 | Generate narration, compile measured scene timing and synchronize compact captions. | Not started | — |
 | Add durable generation jobs, progress reporting, retries and reusable audio artifacts. | Not started | — |
