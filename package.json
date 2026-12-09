@@ -1,0 +1,41 @@
+{
+  "name": "craft-ai-video",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "npm@11.16.0",
+  "engines": {
+    "node": "24.18.x",
+    "npm": "11.16.x"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "node scripts/run.mjs web dev",
+    "dev:worker": "node scripts/run.mjs worker dev",
+    "dev:delivery": "node scripts/run.mjs delivery-worker dev",
+    "build": "npm run build --workspace @craft/web",
+    "start": "node scripts/run.mjs web start",
+    "start:worker": "node scripts/run.mjs worker start",
+    "start:delivery": "node scripts/run.mjs delivery-worker start",
+    "typecheck": "npm run typecheck --workspaces --if-present && tsc --noEmit -p tests/tsconfig.json",
+    "lint": "eslint apps packages scripts tests --max-warnings 0",
+    "format": "prettier --write apps packages scripts tests fixtures package.json tsconfig.base.json eslint.config.mjs .prettierrc.json",
+    "format:check": "prettier --check apps packages scripts tests fixtures package.json tsconfig.base.json eslint.config.mjs .prettierrc.json",
+    "test": "tsx --test tests/*.test.ts",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.1",
+    "prettier": "3.10.2",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "dotenv": "18.0.10"
+  }
+}

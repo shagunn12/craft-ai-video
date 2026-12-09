@@ -486,7 +486,7 @@ packages/
 fixtures/                 approved samples and representative lesson manifests
 ```
 
-This is the proposed implementation layout; the existing `prototype/` and `remotion-sample/` remain reference projects until migration. Share domain functions and schemas instead of calling HTTP endpoints from workers.
+This layout is now scaffolded (including a shared config package); domain services and live adapters remain pending. the existing `prototype/` and `remotion-sample/` remain reference projects until migration. Share domain functions and schemas instead of calling HTTP endpoints from workers.
 
 | Environment | Deployment |
 | --- | --- |

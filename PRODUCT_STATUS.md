@@ -1,7 +1,7 @@
 # craft AI video — Product Status
 
-**Current stage:** Local video prototypes demonstrated; application implementation has not started.
-**Next milestone:** Application scaffold and local development setup.
+**Current stage:** Application scaffold implemented and verified in fixture mode.
+**Next milestone:** Approved dashboard/navigation and shared UI components.
 **Open dependencies:** Live Gemini/R2 checks and application integrations. MongoDB connection/read access is verified; screens are approved and George/Alice are approved and configured for current development.
 
 ## Product updates
@@ -100,6 +100,14 @@
 - Verified that local voice IDs already match George and Alice; no credential or configuration changes were needed and no synthesis credits were consumed.
 - Completed the current voice-selection task and retained a separate backlog item for replacing retiring default voices before 2026-12-31. Full-length output quality remains unverified.
 
+### 2026-12-09 — Application scaffold implemented
+
+- Added npm workspaces for Next.js web, generation worker, delivery worker and eight shared packages. Preserved existing standalone prototypes.
+- Added explicit fixture mode, root environment loading, role-specific validation, server-only web configuration, liveness endpoints and fail-closed connected mode. Worker readiness returns 503 because job consumption is not implemented.
+- Added a development preview page, pinned Node/npm/dependencies, root lockfile, environment example and local setup README. The approved dashboard and live adapters remain pending.
+- Verified offline dependency installation, strict typechecking, lint, formatting, four offline tests, production build and all three localhost startup paths. No live provider calls or database writes performed.
+- Updated milestone guidance: commit one coherent working increment, not each edit. ESLint 9 is pinned for the Next lint stack; npm reports it deprecated, so tooling upgrades should be checked with compatible plugins.
+
 <!-- Existing progress above was recorded on 2026-12-08 from the conversation and available artifacts; this date does not assert that every implementation occurred that day. For future work, append a dated heading and concise bullets describing actual additions, improvements or fixes. Include relevant files and verification when useful. Keep planned work in the Backlog section below. Record completed work as dated updates above it; do not create a separate change log. -->
 
 ## Completion overview
@@ -137,8 +145,8 @@ Statuses: **Not started**, **In progress**, **In review**, **Blocked**, **Deferr
 
 | Feature / task | Status | Notes |
 | --- | --- | --- |
-| Create the application scaffold: web app, generation worker, delivery worker and shared packages. | Not started | — |
-| Set up TypeScript, quality checks, environment validation and local development instructions. | Not started | — |
+| Create the application scaffold: web app, generation worker, delivery worker and shared packages. | Completed | Web and both workers start; shared packages resolve. |
+| Set up TypeScript, quality checks, environment validation and local development instructions. | Completed | Typecheck, lint, formatting, offline tests and production build pass. |
 | Review the supporting Stitch screens individually. | Completed | User approved the screens on 2026-12-09. |
 | Implement the approved dashboard layout, navigation and shared UI components. | Not started | — |
 

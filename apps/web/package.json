@@ -1,0 +1,18 @@
+{
+  "name": "@craft/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "next build",
+    "typecheck": "next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@craft/contracts": "0.1.0",
+    "@craft/config": "0.1.0",
+    "server-only": "0.0.1"
+  }
+}

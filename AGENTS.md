@@ -22,6 +22,7 @@ These instructions do not introduce a permission gate. Follow the user’s curre
 
 ## Milestone commits and pushes
 
+- Treat a milestone as a coherent working increment with its fixes and checks; do not commit/push every small edit or decision.
 - After each completed milestone, update `PRODUCT_STATUS.md`, run relevant checks, review the staged diff for secrets and unrelated files, then commit and push to `origin/dev`.
 - Repository: `https://github.com/shagunn12/craft-ai-video.git`. Work on `dev`; never push directly to `main`.
 - The user has authorized milestone commits and pushes. Do not wait for a reminder or ask again for routine milestone publishing.
