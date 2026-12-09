@@ -81,6 +81,12 @@
 - Local environment secrets, dependencies and generated build directories remain excluded. Reference media is retained so existing sample links and reproduction inputs remain available.
 - Publication is verified through the remote branch after pushing; this entry records the baseline preparation, not an advance claim of remote success.
 
+### 2026-12-09 — Initial dev branch published
+
+- Committed the reviewed baseline as `ecbda7b` and successfully pushed the new `dev` branch to `https://github.com/shagunn12/craft-ai-video`. Local `dev` tracks `origin/dev`; no push to `main` was performed.
+- Python audio regression tests and Remotion TypeScript checking passed. Candidate files were checked for configured secret values and oversized files; Markdown’s intentional trailing-space line breaks were preserved.
+- Initial HTTPS upload timed out without creating the remote branch. Retrying with buffered HTTP/1.1 succeeded; no force push was used.
+
 <!-- Existing progress above was recorded on 2026-12-08 from the conversation and available artifacts; this date does not assert that every implementation occurred that day. For future work, append a dated heading and concise bullets describing actual additions, improvements or fixes. Include relevant files and verification when useful. Keep planned work in the Backlog section below. Record completed work as dated updates above it; do not create a separate change log. -->
 
 ## Completion overview
@@ -101,7 +107,7 @@
 | Architecture, API and data contracts | Documented | Shared TypeScript application with separate workers; MongoDB state and private R2 media. Validate contracts during implementation. |
 | First coding milestone | Defined | Scaffold web app, workers and shared packages; pin runtime/dependencies; add environment validation and documented install/start/typecheck/lint commands. Preserve prototypes. |
 | Secret exclusion | Verified locally | Environment secrets ignored; safe example files may be tracked. Review staged content before the first commit. |
-| Git baseline | In progress | Initial dev branch baseline prepared for https://github.com/shagunn12/craft-ai-video; remote verification follows push. |
+| Git baseline | Completed | Baseline commit ecbda7b published to origin/dev; main was not pushed. Milestone commits/pushes required. |
 | Supporting screen approval | Approved | User approved the generated screens on 2026-12-09. |
 | Narration voice eligibility | Verified for fallbacks | George and Alice produced short API samples; configured locally. Indian English pair remains unverified. |
 | Service access | Partially verified | MongoDB connection/read access and transaction-capable topology verified; writes, Gemini and R2 remain unverified. |
