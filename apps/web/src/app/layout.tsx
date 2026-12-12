@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { StudioShell } from "../components/studio";
 export const metadata: Metadata = {
   title: "craft AI video",
   description: "Your workspace for thoughtful explainer videos",
@@ -9,7 +10,9 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <StudioShell>{children}</StudioShell>
+      </body>
     </html>
   );
 }

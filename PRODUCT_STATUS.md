@@ -1,7 +1,7 @@
 # craft AI video — Product Status
 
 **Current stage:** Application scaffold implemented and verified in fixture mode.
-**Next milestone:** Approved dashboard/navigation and shared UI components.
+**Next milestone:** User review of the implemented dashboard/navigation, followed by private workspace integration.
 **Open dependencies:** Live Gemini/R2 checks and application integrations. MongoDB connection/read access is verified; screens are approved and George/Alice are approved and configured for current development.
 
 ## Product updates
@@ -108,17 +108,41 @@
 - Verified offline dependency installation, strict typechecking, lint, formatting, four offline tests, production build and all three localhost startup paths. No live provider calls or database writes performed.
 - Updated milestone guidance: commit one coherent working increment, not each edit. ESLint 9 is pinned for the Next lint stack; npm reports it deprecated, so tooling upgrades should be checked with compatible plugins.
 
+### 2026-12-09 — Stitch dashboard and navigation ready for review
+
+- Inspected the current Stitch Top-Nav Editorial Canvas in Chrome, including the user’s full-colour thumbnail update. Replaced the scaffold landing preview with its dashboard hierarchy, glass navigation, composer, filters, idea cards, recent work and schedule strip.
+- Added real navigation routes, voice sample playback, category filters, in-session bookmarks and topic handoff. Projects, scheduling, settings and storyboard generation destinations explicitly state their pending integration; displayed projects and schedules are demo content.
+- Preserved current product scope: general explainers. Space/ocean specialization remains a separate future idea.
+- User review is pending; this UI is not marked approved. Verified desktop browser rendering, loaded thumbnail assets, bookmark navigation and topic handoff. Added stable feature numbering to the status tables at the user’s request.
+
+### 2026-12-09 — Topic validation and navigation focus corrected
+
+- Reject whitespace-only topics before navigation with an inline accessible error and focus on the topic field; trim valid submissions.
+- Queue topic focus in shared UI state and consume it when the dashboard mounts, so Use this idea works from Saved ideas and the dashboard itself.
+- Verified in Chrome that spaces/newlines stay on Studio with an error, and Saved ideas → Use this idea focuses the populated textarea. Typecheck and lint passed. Changes remain part of the dashboard milestone awaiting UI approval.
+
+### 2026-12-12 — Topic review fixes verified after interruption
+
+- Completed the interrupted verification of whitespace-only topic rejection and destination-mount focus handling. Focus requests are consumed by the shared state owner rather than mutating a context-provided ref.
+- Lint, workspace TypeScript checks, production build and diff whitespace checks now pass. The earlier browser checks verified whitespace rejection and populated textarea focus; the prior December 9 claim that lint passed was premature, before the context-ref lint correction.
+- Dashboard milestone remains In review, with changes uncommitted pending the user’s UI approval. No additional provider requests or generation credits used.
+
+### 2026-12-12 — Dashboard review snapshot prepared for publication
+
+- User explicitly requested committing and pushing the pending dashboard implementation, numbered feature tracking and topic-validation/focus fixes to `dev`.
+- This publication does not imply UI approval; the dashboard remains In review. Latest lint, typecheck and production build checks passed on December 12; the local preview server is running in fixture mode.
+
 <!-- Existing progress above was recorded on 2026-12-08 from the conversation and available artifacts; this date does not assert that every implementation occurred that day. For future work, append a dated heading and concise bullets describing actual additions, improvements or fixes. Include relevant files and verification when useful. Keep planned work in the Backlog section below. Record completed work as dated updates above it; do not create a separate change log. -->
 
 ## Completion overview
 
-| Deliverable | Status | Scope / remaining work |
-| --- | --- | --- |
-| Revised male video prototype | Completed | Local sample approved; about 19 seconds. |
-| Prototype audio cache and failure handling | Completed | Offline regression checks passed; lightweight cache validation. |
-| React/Remotion sample | Completed | Local fixture using existing narration; not the production pipeline. |
-| Product and technical specifications | Drafted | PRD, architecture, pipeline, API and database documents available. |
-| Supporting Stitch screens | Approved | User approved the screens on 2026-12-09; implementation remains pending. |
+| No. | Deliverable | Status | Scope / remaining work |
+| --- | --- | --- | --- |
+| F01 | Revised male video prototype | Completed | Local sample approved; about 19 seconds. |
+| F02 | Prototype audio cache and failure handling | Completed | Offline regression checks passed; lightweight cache validation. |
+| F03 | React/Remotion sample | Completed | Local fixture using existing narration; not the production pipeline. |
+| F04 | Product and technical specifications | Drafted | PRD, architecture, pipeline, API and database documents available. |
+| F05 | Supporting Stitch screens | Approved | User approved the screens on 2026-12-09; implementation remains pending. |
 
 ## Readiness before implementation
 
@@ -143,36 +167,36 @@ Statuses: **Not started**, **In progress**, **In review**, **Blocked**, **Deferr
 
 ### Next
 
-| Feature / task | Status | Notes |
-| --- | --- | --- |
-| Create the application scaffold: web app, generation worker, delivery worker and shared packages. | Completed | Web and both workers start; shared packages resolve. |
-| Set up TypeScript, quality checks, environment validation and local development instructions. | Completed | Typecheck, lint, formatting, offline tests and production build pass. |
-| Review the supporting Stitch screens individually. | Completed | User approved the screens on 2026-12-09. |
-| Implement the approved dashboard layout, navigation and shared UI components. | Not started | — |
+| No. | Feature / task | Status | Notes |
+| --- | --- | --- | --- |
+| F06 | Create the application scaffold: web app, generation worker, delivery worker and shared packages. | Completed | Web and both workers start; shared packages resolve. |
+| F07 | Set up TypeScript, quality checks, environment validation and local development instructions. | Completed | Typecheck, lint, formatting, offline tests and production build pass. |
+| F08 | Review the supporting Stitch screens individually. | Completed | User approved the screens on 2026-12-09. |
+| F09 | Implement the approved dashboard layout, navigation and shared UI components. | In review | Current Stitch dashboard implemented as an interactive preview; user approval pending. |
 
 ### Core video workflow
 
-| Feature / task | Status | Notes |
-| --- | --- | --- |
-| Add private sign-in, owner-scoped access and workspace preferences. | Not started | — |
-| Connect MongoDB and add database migrations. | In progress | Connection and collection listing verified; transaction-capable topology confirmed. Application integration, write checks and migrations pending. |
-| Add project creation, project listing, saved ideas and topic suggestions. | Not started | — |
-| Integrate Gemini for validated script and storyboard generation. | Not started | — |
-| Add storyboard editing, scene previews and explicit approval before generation. | Not started | — |
-| Select and verify eligible male and female narration voices. | Completed | User approved George/Alice for now; local IDs verified. Full-length quality checks remain part of release validation. |
-| Replace retiring default voices. | Not started | Recheck access and approve replacements before 2026-12-31; preserve current development selection until then. |
-| Generalize the Remotion prototype to render validated scene data and reusable animation components. | Not started | Existing local fixture is available as a starting point. |
-| Generate narration, compile measured scene timing and synchronize compact captions. | Not started | — |
-| Add durable generation jobs, progress reporting, retries and reusable audio artifacts. | Not started | — |
-| Store exports privately in R2 and add authorized playback and downloads. | Not started | — |
-| Verify a full 60–90-second video on a new topic without handwritten per-video code. | Not started | — |
+| No. | Feature / task | Status | Notes |
+| --- | --- | --- | --- |
+| F10 | Add private sign-in, owner-scoped access and workspace preferences. | Not started | — |
+| F11 | Connect MongoDB and add database migrations. | In progress | Connection and collection listing verified; transaction-capable topology confirmed. Application integration, write checks and migrations pending. |
+| F12 | Add project creation, project listing, saved ideas and topic suggestions. | Not started | — |
+| F13 | Integrate Gemini for validated script and storyboard generation. | Not started | — |
+| F14 | Add storyboard editing, scene previews and explicit approval before generation. | Not started | — |
+| F15 | Select and verify eligible male and female narration voices. | Completed | User approved George/Alice for now; local IDs verified. Full-length quality checks remain part of release validation. |
+| F16 | Replace retiring default voices. | Not started | Recheck access and approve replacements before 2026-12-31; preserve current development selection until then. |
+| F17 | Generalize the Remotion prototype to render validated scene data and reusable animation components. | Not started | Existing local fixture is available as a starting point. |
+| F18 | Generate narration, compile measured scene timing and synchronize compact captions. | Not started | — |
+| F19 | Add durable generation jobs, progress reporting, retries and reusable audio artifacts. | Not started | — |
+| F20 | Store exports privately in R2 and add authorized playback and downloads. | Not started | — |
+| F21 | Verify a full 60–90-second video on a new topic without handwritten per-video code. | Not started | — |
 
 ### Publishing and release
 
-| Feature / task | Status | Notes |
-| --- | --- | --- |
-| Connect Instagram accounts and support reconnection and disconnection. | Not started | — |
-| Add explicit publishing confirmation, scheduling and timezone handling. | Not started | — |
-| Add delivery status, cancellation, rescheduling and safe failure recovery. | Not started | — |
-| Deploy the application and workers with a reproducible rendering environment. | Not started | — |
-| Verify access isolation, generation recovery and immediate/scheduled publishing before release. | Not started | — |
+| No. | Feature / task | Status | Notes |
+| --- | --- | --- | --- |
+| F22 | Connect Instagram accounts and support reconnection and disconnection. | Not started | — |
+| F23 | Add explicit publishing confirmation, scheduling and timezone handling. | Not started | — |
+| F24 | Add delivery status, cancellation, rescheduling and safe failure recovery. | Not started | — |
+| F25 | Deploy the application and workers with a reproducible rendering environment. | Not started | — |
+| F26 | Verify access isolation, generation recovery and immediate/scheduled publishing before release. | Not started | — |
