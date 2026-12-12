@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
-import { SectionPage } from "../../components/studio";
-import { getServerConfig } from "../../server/config";
+import { SectionPage } from "../../../components/studio";
+import { getServerConfig } from "../../../server/config";
 export const dynamic = "force-dynamic";
 export default async function Page({
   params,

@@ -144,6 +144,19 @@
 - Lint and TypeScript checks passed for the preview fix; earlier dashboard production build passed. Publishing this coherent update to dev under the agreed workflow.
 - Next milestone is private sign-in and owner-scoped MongoDB-backed project persistence. Provider generation and publishing remain unimplemented.
 
+### 2026-12-12 — Development owner and commit workflow selected
+
+- User delegated the initial owner email choice. Selected `owner@example.com` as a development-only account identifier; no account or password has been provisioned and no email delivery is configured.
+- Clarified future publishing: completed features and fixes are committed after approval; approval-only updates stay local until included with feature implementation.
+
+### 2026-12-12 — Private sign-in and persistent projects implemented locally
+
+- Provisioned development owner `owner@example.com`, enabled allowlist membership, private password credentials and one MongoDB workspace. Credentials stay in ignored `.local/owner-credentials.txt`; public signup is disabled and email delivery is not configured.
+- Added protected studio routes, sign-in/out, transactional topic-and-voice project creation, project listing/detail and idempotent retries. Owner checks protect every project read/write; signed pagination cursors are owner-bound.
+- Connected the web app to the configured craft database on the shared cluster; added repeatable index provisioning. Workers remain fixture-only. No AI-generation credits used.
+- Live integration verification passed for unauthenticated access, blocked signup, sign-in/out, whitespace validation, origin rejection, persistence, retry conflicts and owner isolation. Disposable test records were removed. Production build, TypeScript, lint and formatting passed.
+- User approved committing and publishing this feature milestone on 2026-12-12. Preferences editing, persistent saved ideas, full migrations and storyboard generation remain pending; existing dashboard suggestions are examples.
+
 <!-- Existing progress above was recorded on 2026-12-08 from the conversation and available artifacts; this date does not assert that every implementation occurred that day. For future work, append a dated heading and concise bullets describing actual additions, improvements or fixes. Include relevant files and verification when useful. Keep planned work in the Backlog section below. Record completed work as dated updates above it; do not create a separate change log. -->
 
 ## Completion overview
@@ -167,7 +180,7 @@
 | Git baseline | Completed | Baseline commit ecbda7b published to origin/dev; main was not pushed. Milestone commits/pushes required. |
 | Supporting screen approval | Approved | User approved the generated screens on 2026-12-09. |
 | Narration voice eligibility | Approved for now | George (male) and Alice (female) selected by the user; prior API samples succeeded. Replacement required before default-voice retirement. |
-| Service access | Partially verified | MongoDB connection/read access and transaction-capable topology verified; writes, Gemini and R2 remain unverified. |
+| Service access | Partially verified | MongoDB reads, writes and transactional project creation verified; Gemini and R2 remain unverified. |
 | Release validation | Pending | Full-length new-topic export, owner isolation and recovery checks are required before release. Verify Meta access and delivery separately before enabling publishing. |
 
 Scaffold exit criteria: clean install, workspace imports, typecheck/lint and documented web/worker startup succeed. Fixture behavior must be labeled; no live integration is counted complete from a mock. Branding polish, hosting selection and Instagram setup can follow the initial scaffold.
@@ -190,9 +203,9 @@ Statuses: **Not started**, **In progress**, **In review**, **Blocked**, **Deferr
 
 | No. | Feature / task | Status | Notes |
 | --- | --- | --- | --- |
-| F10 | Add private sign-in, owner-scoped access and workspace preferences. | Not started | — |
-| F11 | Connect MongoDB and add database migrations. | In progress | Connection and collection listing verified; transaction-capable topology confirmed. Application integration, write checks and migrations pending. |
-| F12 | Add project creation, project listing, saved ideas and topic suggestions. | Not started | — |
+| F10 | Add private sign-in, owner-scoped access and workspace preferences. | In progress | Sign-in and owner access verified, awaiting review; preferences editing pending. |
+| F11 | Connect MongoDB and add database migrations. | In progress | Live transactional project writes and index provisioning verified; versioned migrations/validators pending. |
+| F12 | Add project creation, project listing, saved ideas and topic suggestions. | In progress | Persistent creation/list/detail verified, awaiting review; saved ideas remain session-local and suggestions are examples. |
 | F13 | Integrate Gemini for validated script and storyboard generation. | Not started | — |
 | F14 | Add storyboard editing, scene previews and explicit approval before generation. | Not started | — |
 | F15 | Select and verify eligible male and female narration voices. | Completed | User approved George/Alice for now; local IDs verified. Full-length quality checks remain part of release validation. |

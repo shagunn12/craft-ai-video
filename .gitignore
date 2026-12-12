@@ -15,3 +15,6 @@ coverage/
 __pycache__/
 *.py[cod]
 .DS_Store
+
+# Private local provisioning credentials
+.local/

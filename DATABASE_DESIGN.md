@@ -1,8 +1,14 @@
 # craft AI video — Database design
 
 **Version:** Internal V1 · design revision 1 · 8 December 2026  
-**Status:** Proposed persistence model; no database or migration has been created  
+**Status:** Partially implemented; provisioning and project persistence are live locally
 **Related:** [API design](API_DESIGN.md) · [System architecture](SYSTEM_DESIGN_ARCHITECTURE.md) · [Pipeline design](PIPELINE_TECHNICAL_DESIGN.md)
+
+## Implemented subset — 12 December 2026
+
+The configured craft database on the existing cluster now contains the private owner/workspace and Better Auth adapter records. `scripts/provision-owner.ts` provisions allowlist membership and the workspace, and idempotently creates unique indexes for normalized allowlist email, workspace owner, draft project, command receipt owner/request key, auth email and session token, plus the owner/creation-time project listing index. This is setup provisioning, not a complete versioned migration framework or collection-validation deployment.
+
+Project creation atomically writes `projects`, `drafts` and `command_receipts`. Application IDs are UUID strings; auth IDs are managed by Better Auth and normalized to strings for ownership. Initial drafts store a null storyboard, chosen voice and `approvalReady:false`. Their placeholder content hash is not yet the canonical approval hash specified below; approval remains disabled until that contract is implemented. Workspace preferences are initialized but have no editing API yet. Job, media, publishing and saved-idea collections remain planned.
 
 ## 1. Storage decisions and invariants
 

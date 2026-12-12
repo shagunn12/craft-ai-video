@@ -1,6 +1,6 @@
 # craft AI video
 
-Private AI explainer-video workspace. The application foundation is implemented; the approved dashboard, authentication, planning, generation and publishing integrations are still to come. Existing video prototypes remain independent reference projects.
+Private AI explainer-video workspace. The dashboard, private password sign-in and MongoDB-backed project creation/list/detail are implemented locally. Planning, generation and publishing integrations remain pending. Existing video prototypes remain independent reference projects.
 
 ## Local setup
 
@@ -29,15 +29,15 @@ npm run dev:delivery
 - Both worker `/readyz` endpoints intentionally return **503**: these scaffold processes do not consume jobs. Liveness does not imply integrated service readiness.
 - Ctrl+C stops each process. Worker startup logs are structured and exclude credentials and user input.
 
-The page is a development foundation preview, not the implemented Stitch dashboard. There are no fake functional controls, projects or generated results.
+The dashboard follows the approved design. Suggestions are examples and saved ideas remain session-local; connected project records are persisted in MongoDB.
 
 ## Environment boundaries
 
 Root launcher `scripts/run.mjs` loads root `.env.local` for all three processes; exported shell variables take precedence. All credentials remain in server/worker processes. UI components must not import configuration or adapter packages; web configuration is protected by `server-only`. Never prefix secrets with `NEXT_PUBLIC_`.
 
-`CRAFT_MODE=fixture` makes no provider calls, no database changes and no posts. `connected` validates role-specific required variable names, then fails explicitly because adapters are not implemented. Merely adding credentials never enables an integration. Production startup requires an explicit `CRAFT_MODE`; this scaffold is not a production deployment.
+`CRAFT_MODE=fixture` makes no provider calls, no database changes and no posts. `connected` enables private sign-in and MongoDB projects for the web app. Workers still fail closed in connected mode; run them with `CRAFT_MODE=fixture` until their adapters are implemented. Merely adding credentials never enables an integration. Production startup requires an explicit `CRAFT_MODE`; this scaffold is not a production deployment.
 
-`MONGODB_URI` identifies the shared Atlas cluster; `MONGODB_DATABASE` selects this product's separate database. The scaffold does not connect or create collections. Existing Make My Marriage data is untouched. R2, auth and Meta variable names in the example are reserved for later integrations; credentials and encryption validation will be implemented with those adapters.
+`MONGODB_URI` identifies the shared Atlas cluster; `MONGODB_DATABASE` selects this product's separate database. The connected web app writes only to the configured product database. Existing Make My Marriage data is untouched. R2 and Meta integrations remain pending.
 
 ## Checks and build
 
@@ -77,4 +77,14 @@ Local packages export TypeScript source. Next transpiles its imports and workers
 
 ## Milestones
 
-Read `PRODUCT_STATUS.md` for dated changes and backlog. Complete one coherent milestone with its fixes and verification, then commit and push to `dev`. Never push directly to `main` or include environment secrets. Current next milestone: approved application navigation/dashboard and shared UI controls; real private data requires authentication and owner authorization first.
+Read `PRODUCT_STATUS.md` for dated changes and backlog. Complete one coherent milestone with its fixes and verification, then commit and push to `dev`. Never push directly to `main` or include environment secrets. Current next milestone: validated storyboard generation and review. Private sign-in/projects await user review.
+
+## Private workspace setup
+
+Set `CRAFT_MODE=connected`, `MONGODB_URI`, `MONGODB_DATABASE`, a random `BETTER_AUTH_SECRET` of at least 32 characters, and `BETTER_AUTH_URL=http://localhost:3000` in root `.env.local`. Use a transaction-capable MongoDB cluster and a database user authorized for the product database.
+
+Run `npm run provision:owner` once to create the allowlisted development owner `owner@example.com`, its workspace and required indexes. The generated password is stored in ignored `.local/owner-credentials.txt` with owner-only permissions; existing passwords are not changed on rerun. Public registration is disabled. No email delivery or password recovery UI is configured; use a real owner address and a recovery procedure before deployment. If initial provisioning fails after writing the credentials file, preserve that file and investigate before retrying.
+
+Start `npm run dev`, open `/sign-in`, then save a topic and selected voice from Studio. Projects survive refresh and sign-out. No narration or storyboard provider is called in this milestone.
+
+With the connected server running, `node --import tsx scripts/verify-private-workspace.ts` checks authentication, authorization, validation, transactional persistence and idempotent retries using a disposable project, then removes its test data. It uses the private local credentials file without printing credentials.

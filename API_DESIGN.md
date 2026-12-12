@@ -1,8 +1,16 @@
 # craft AI video — API design
 
 **Version:** Internal V1 · design revision 1 · 8 December 2026  
-**Status:** Proposed contract; these endpoints are not implemented yet  
+**Status:** Partially implemented; current subset below
 **Related:** [Product requirements](PRD.md) · [System architecture](SYSTEM_DESIGN_ARCHITECTURE.md) · [Database design](DATABASE_DESIGN.md)
+
+## Implemented subset — 12 December 2026
+
+- Better Auth `/api/auth/*` supports private email/password sign-in and sign-out; public signup is disabled. Provisioning uses a local CLI and enabled allowlist.
+- `POST /api/projects` accepts only `{topic, voicePresetId}` with `male` or `female`. Trimmed topics must contain 1–4000 Unicode characters; unknown fields are rejected. Requires same-origin session access and a printable 16–128-character `Idempotency-Key`. Project, initial draft and receipt commit atomically; replay returns the same 201 payload and `meta.replayed=true`; conflicting payload returns 409.
+- `GET /api/projects` returns owner-scoped `{items:[{id,title,createdAt,stage}],nextCursor}`; signed owner-bound cursor, default limit 20, maximum 50.
+- `GET /api/projects/:id` returns `{id,title,topic,draft:{id,version,voicePresetId,storyboard,approvalReady}}`; absent/other-owner IDs return 404.
+- Application responses use the documented envelope and no-store. All other endpoints below remain proposed, including preferences, saved ideas, planning and generation. Initial drafts have no storyboard and cannot be approved.
 
 ## 1. Purpose and scope
 

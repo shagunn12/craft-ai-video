@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { createContext, useContext, useState, useRef, useEffect } from "react";
 import { ideas } from "./ideas";
 const Context = createContext<{
+  connected: boolean;
   focusRequest: number;
   consumeTopicFocus: () => boolean;
   requestTopicFocus: () => void;
@@ -15,6 +16,7 @@ const Context = createContext<{
   saved: string[];
   toggle: (id: string) => void;
 }>({
+  connected: false,
   focusRequest: 0,
   consumeTopicFocus: () => false,
   requestTopicFocus: () => {},
@@ -25,8 +27,17 @@ const Context = createContext<{
   saved: [],
   toggle: () => {},
 });
-export function StudioShell({ children }: { children: React.ReactNode }) {
+export function StudioShell({
+  children,
+  connected = false,
+  email,
+}: {
+  children: React.ReactNode;
+  connected?: boolean;
+  email?: string | undefined;
+}) {
   const path = usePathname();
+  const navigation = useRouter();
   const pendingFocus = useRef(false);
   const [focusRequest, setFocusRequest] = useState(0);
   const [topic, setTopic] = useState("");
@@ -35,6 +46,7 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
   return (
     <Context.Provider
       value={{
+        connected,
         focusRequest,
         consumeTopicFocus: () => {
           const pending = pendingFocus.current;
@@ -92,11 +104,34 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
               ⚙
             </Link>
             <span className="avatar">YS</span>
-            <span>@yourstudio</span>
+            <span>{email ?? "@yourstudio"}</span>
+            {connected && (
+              <button
+                onClick={async () => {
+                  try {
+                    const result = await fetch("/api/auth/sign-out", {
+                      method: "POST",
+                      headers: { "Content-Type": "application/json" },
+                      body: "{}",
+                    });
+                    if (result.ok) {
+                      navigation.replace("/sign-in");
+                      navigation.refresh();
+                    } else window.alert("Could not sign out. Please retry.");
+                  } catch {
+                    window.alert("Could not sign out. Please retry.");
+                  }
+                }}
+              >
+                Sign out
+              </button>
+            )}
           </div>
         </header>
         <div className="preview-note">
-          UI preview · Sample content · Changes last until refresh
+          {connected
+            ? "Private workspace · Projects saved securely · Suggested ideas are examples"
+            : "UI preview · Sample content · Changes last until refresh"}
         </div>
         <main id="content">{children}</main>
       </div>
@@ -176,11 +211,20 @@ function Cards({ savedOnly = false }: { savedOnly?: boolean }) {
   );
 }
 export function Dashboard() {
-  const { topic, setTopic, voice, setVoice, focusRequest, consumeTopicFocus } =
-    useContext(Context);
+  const {
+    topic,
+    setTopic,
+    voice,
+    setVoice,
+    focusRequest,
+    consumeTopicFocus,
+    connected,
+  } = useContext(Context);
   const router = useRouter();
   const topicInput = useRef<HTMLTextAreaElement>(null);
   const [topicError, setTopicError] = useState("");
+  const [saving, setSaving] = useState(false);
+  const requestKey = useRef<{ payload: string; key: string } | null>(null);
   useEffect(() => {
     if (consumeTopicFocus()) {
       topicInput.current?.focus();
@@ -203,7 +247,7 @@ export function Dashboard() {
         <h1>What will you explain today?</h1>
         <form
           className="composer glass"
-          onSubmit={(e) => {
+          onSubmit={async (e) => {
             e.preventDefault();
             if (!topic.trim()) {
               setTopicError("Enter a topic before creating a storyboard.");
@@ -212,7 +256,43 @@ export function Dashboard() {
             }
             setTopicError("");
             setTopic(topic.trim());
-            router.push("/new");
+            if (!connected) {
+              router.push("/new");
+              return;
+            }
+            if (saving) return;
+            setSaving(true);
+            const payload = JSON.stringify({
+              topic: topic.trim(),
+              voicePresetId: voice,
+            });
+            if (requestKey.current?.payload !== payload)
+              requestKey.current = { payload, key: crypto.randomUUID() };
+            try {
+              const result = await fetch("/api/projects", {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  "Idempotency-Key": requestKey.current.key,
+                },
+                body: payload,
+              });
+              const data = await result.json();
+              if (!result.ok) {
+                setTopicError(
+                  data.error?.message ?? "Could not save project. Retry.",
+                );
+                return;
+              }
+              router.push(`/projects/${data.data.projectId}`);
+              requestKey.current = null;
+            } catch {
+              setTopicError(
+                "Could not save project. Retry with the same topic.",
+              );
+            } finally {
+              setSaving(false);
+            }
           }}
         >
           <label className="sr-only" htmlFor="topic">
@@ -289,8 +369,12 @@ export function Dashboard() {
                 {playing ? "■ Stop preview" : "▷ Preview"}
               </button>
             </div>
-            <button className="primary" type="submit">
-              ✧ &nbsp; Create storyboard
+            <button className="primary" type="submit" disabled={saving}>
+              {saving
+                ? "Saving…"
+                : connected
+                  ? "Save project →"
+                  : "✧ Create storyboard"}
             </button>
           </div>
         </form>
@@ -324,43 +408,49 @@ export function Dashboard() {
         </div>
         <Cards />
       </section>
-      <section className="recent">
-        <div className="section-heading">
-          <h2>Pick up where you left off</h2>
-          <Link href="/projects">View all projects →</Link>
+      {!connected && (
+        <>
+          <section className="recent">
+            <div className="section-heading">
+              <h2>Pick up where you left off</h2>
+              <Link href="/projects">View all projects →</Link>
+            </div>
+            <div className="recent-grid">
+              {[
+                "Why do airplanes leave white trails?",
+                "How noise-canceling headphones work",
+                "Why does glass look clear?",
+              ].map((t, i) => (
+                <Link className="recent-card glass" href="/projects" key={t}>
+                  <span className="project-icon">{["▤", "≋", "▣"][i]}</span>
+                  <div>
+                    <h3>{t}</h3>
+                    <p>
+                      {
+                        [
+                          "Storyboard · 6 scenes",
+                          "Voiceover · Ready to render",
+                          "Captions · 9:16 vertical",
+                        ][i]
+                      }
+                    </p>
+                  </div>
+                  <small>{["2h ago", "Yesterday", "3d ago"][i]}</small>
+                </Link>
+              ))}
+            </div>
+          </section>
+        </>
+      )}
+      {!connected && (
+        <div className="schedule-strip glass">
+          <span>
+            ▦ &nbsp; <strong>Next upload:</strong> Tomorrow, 6:30 PM ·
+            Asia/Kolkata · @yourstudio <small>(sample)</small>
+          </span>
+          <Link href="/schedule">Manage →</Link>
         </div>
-        <div className="recent-grid">
-          {[
-            "Why do airplanes leave white trails?",
-            "How noise-canceling headphones work",
-            "Why does glass look clear?",
-          ].map((t, i) => (
-            <Link className="recent-card glass" href="/projects" key={t}>
-              <span className="project-icon">{["▤", "≋", "▣"][i]}</span>
-              <div>
-                <h3>{t}</h3>
-                <p>
-                  {
-                    [
-                      "Storyboard · 6 scenes",
-                      "Voiceover · Ready to render",
-                      "Captions · 9:16 vertical",
-                    ][i]
-                  }
-                </p>
-              </div>
-              <small>{["2h ago", "Yesterday", "3d ago"][i]}</small>
-            </Link>
-          ))}
-        </div>
-      </section>
-      <div className="schedule-strip glass">
-        <span>
-          ▦ &nbsp; <strong>Next upload:</strong> Tomorrow, 6:30 PM ·
-          Asia/Kolkata · @yourstudio <small>(sample)</small>
-        </span>
-        <Link href="/schedule">Manage →</Link>
-      </div>
+      )}
     </>
   );
 }

@@ -25,7 +25,8 @@
     "format": "prettier --write apps packages scripts tests fixtures package.json tsconfig.base.json eslint.config.mjs .prettierrc.json",
     "format:check": "prettier --check apps packages scripts tests fixtures package.json tsconfig.base.json eslint.config.mjs .prettierrc.json",
     "test": "tsx --test tests/*.test.ts",
-    "check": "npm run typecheck && npm run lint && npm run format:check && npm test"
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test",
+    "provision:owner": "tsx scripts/provision-owner.ts"
   },
   "devDependencies": {
     "@types/node": "24.19.4",
