@@ -188,6 +188,15 @@ export function Dashboard() {
   }, [focusRequest, consumeTopicFocus]);
   const audio = useRef<HTMLAudioElement>(null);
   const [notice, setNotice] = useState("");
+  const [playing, setPlaying] = useState(false);
+  const playbackRequested = useRef(false);
+  useEffect(() => {
+    const element = audio.current;
+    return () => {
+      playbackRequested.current = false;
+      element?.pause();
+    };
+  }, [voice]);
   return (
     <>
       <section className="composer-section">
@@ -238,7 +247,9 @@ export function Dashboard() {
                 id="voice"
                 value={voice}
                 onChange={(e) => {
+                  playbackRequested.current = false;
                   audio.current?.pause();
+                  setPlaying(false);
                   setVoice(e.target.value);
                 }}
               >
@@ -247,16 +258,35 @@ export function Dashboard() {
               </select>
               <button
                 type="button"
+                aria-pressed={playing}
                 onClick={() => {
+                  const element = audio.current;
+                  if (!element) return;
+                  if (playbackRequested.current) {
+                    playbackRequested.current = false;
+                    element.pause();
+                    element.currentTime = 0;
+                    setPlaying(false);
+                    return;
+                  }
                   setNotice("");
-                  audio.current
-                    ?.play()
-                    .catch(() =>
-                      setNotice("Audio could not play. Please try again."),
-                    );
+                  playbackRequested.current = true;
+                  setPlaying(true);
+                  void element.play().catch((error: unknown) => {
+                    if (
+                      error instanceof DOMException &&
+                      error.name === "AbortError"
+                    )
+                      return;
+                    if (audio.current !== element || !playbackRequested.current)
+                      return;
+                    playbackRequested.current = false;
+                    setPlaying(false);
+                    setNotice("Audio could not play. Please try again.");
+                  });
                 }}
               >
-                ▷ Preview
+                {playing ? "■ Stop preview" : "▷ Preview"}
               </button>
             </div>
             <button className="primary" type="submit">
@@ -268,6 +298,15 @@ export function Dashboard() {
           key={voice}
           ref={audio}
           src={`/audio/${voice}.mp3`}
+          onEnded={() => {
+            playbackRequested.current = false;
+            setPlaying(false);
+          }}
+          onError={() => {
+            playbackRequested.current = false;
+            setPlaying(false);
+            setNotice("Audio could not play. Please try again.");
+          }}
           preload="none"
         />
         <p role="status" className="feedback">

@@ -1,7 +1,7 @@
 # craft AI video — Product Status
 
 **Current stage:** Application scaffold implemented and verified in fixture mode.
-**Next milestone:** User review of the implemented dashboard/navigation, followed by private workspace integration.
+**Next milestone:** Private sign-in and MongoDB-backed projects.
 **Open dependencies:** Live Gemini/R2 checks and application integrations. MongoDB connection/read access is verified; screens are approved and George/Alice are approved and configured for current development.
 
 ## Product updates
@@ -132,6 +132,18 @@
 - User explicitly requested committing and pushing the pending dashboard implementation, numbered feature tracking and topic-validation/focus fixes to `dev`.
 - This publication does not imply UI approval; the dashboard remains In review. Latest lint, typecheck and production build checks passed on December 12; the local preview server is running in fixture mode.
 
+### 2026-12-12 — Voice preview stop control fixed
+
+- Preview now toggles to Stop preview, stops playback immediately and resets to the beginning. Selecting another voice or leaving the dashboard pauses the previous audio.
+- Natural completion and playback errors reset the control. Pending playback can be cancelled without displaying a false failure message.
+- Lint and TypeScript checks passed. Browser retest was unavailable because the prior browser session binding expired; interactive confirmation remains pending. No provider calls or generation credits used.
+
+### 2026-12-12 — Dashboard milestone approved
+
+- User approved the implemented dashboard and authorized moving forward. Completed the dashboard/navigation UI milestone, including topic validation, destination focus and preview stop controls.
+- Lint and TypeScript checks passed for the preview fix; earlier dashboard production build passed. Publishing this coherent update to dev under the agreed workflow.
+- Next milestone is private sign-in and owner-scoped MongoDB-backed project persistence. Provider generation and publishing remain unimplemented.
+
 <!-- Existing progress above was recorded on 2026-12-08 from the conversation and available artifacts; this date does not assert that every implementation occurred that day. For future work, append a dated heading and concise bullets describing actual additions, improvements or fixes. Include relevant files and verification when useful. Keep planned work in the Backlog section below. Record completed work as dated updates above it; do not create a separate change log. -->
 
 ## Completion overview
@@ -172,7 +184,7 @@ Statuses: **Not started**, **In progress**, **In review**, **Blocked**, **Deferr
 | F06 | Create the application scaffold: web app, generation worker, delivery worker and shared packages. | Completed | Web and both workers start; shared packages resolve. |
 | F07 | Set up TypeScript, quality checks, environment validation and local development instructions. | Completed | Typecheck, lint, formatting, offline tests and production build pass. |
 | F08 | Review the supporting Stitch screens individually. | Completed | User approved the screens on 2026-12-09. |
-| F09 | Implement the approved dashboard layout, navigation and shared UI components. | In review | Current Stitch dashboard implemented as an interactive preview; user approval pending. |
+| F09 | Implement the approved dashboard layout, navigation and shared UI components. | Completed | User approved dashboard on 2026-12-12; interactive preview implemented. Live integrations remain separate backlog tasks. |
 
 ### Core video workflow
 
